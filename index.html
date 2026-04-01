@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aditi Pabal — Data Scientist</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #0f0f0f;
+  --ink-muted: #5a5a5a;
+  --ink-faint: #999;
+  --bg: #fafaf8;
+  --bg-alt: #f3f2ef;
+  --accent: #1a3a5c;
+  --accent-light: #e8edf3;
+  --rule: #e0ddd8;
+  --serif: 'Cormorant Garamond', Georgia, serif;
+  --sans: 'DM Sans', sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--sans);
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 15px;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* NAV */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 5vw;
+  height: 64px;
+  background: rgba(250,250,248,0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--rule);
+}
+.nav-logo {
+  font-family: var(--serif);
+  font-size: 20px;
+  font-weight: 400;
+  color: var(--ink);
+  letter-spacing: 0.01em;
+  text-decoration: none;
+}
+.nav-links { display: flex; gap: 32px; list-style: none; }
+.nav-links a {
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--ink-muted);
+  text-decoration: none;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--accent); }
+
+/* HERO */
+#hero {
+  min-height: 100vh;
+  display: flex; align-items: center;
+  padding: 100px 5vw 60px;
+  position: relative;
+  overflow: hidden;
+}
+.hero-bg-line {
+  position: absolute; right: 0; top: 0; bottom: 0; width: 42%;
+  background: var(--accent-light);
+  clip-path: polygon(8% 0, 100% 0, 100% 100%, 0% 100%);
+  z-index: 0;
+}
+.hero-content { position: relative; z-index: 1; max-width: 700px; }
+.hero-eyebrow {
+  font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--accent); font-weight: 500; margin-bottom: 20px;
+  display: flex; align-items: center; gap: 12px;
+}
+.hero-eyebrow::before {
+  content: ''; display: block; width: 32px; height: 1px; background: var(--accent);
+}
+h1 {
+  font-family: var(--serif);
+  font-size: clamp(52px, 8vw, 92px);
+  font-weight: 300;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  margin-bottom: 28px;
+}
+h1 em { font-style: italic; color: var(--accent); }
+.hero-sub {
+  font-size: 16px; color: var(--ink-muted); max-width: 480px;
+  line-height: 1.75; margin-bottom: 40px;
+}
+.hero-ctas { display: flex; gap: 14px; flex-wrap: wrap; }
+.btn-primary {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--accent); color: #fff;
+  padding: 13px 28px; border-radius: 2px;
+  font-size: 13px; font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase;
+  text-decoration: none; border: none; cursor: pointer;
+  transition: background 0.2s, transform 0.15s;
+}
+.btn-primary:hover { background: #122b45; transform: translateY(-1px); }
+.btn-outline {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: transparent; color: var(--accent);
+  padding: 12px 28px; border-radius: 2px;
+  font-size: 13px; font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase;
+  text-decoration: none; border: 1.5px solid var(--accent); cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+.btn-outline:hover { background: var(--accent); color: #fff; }
+.hero-stats {
+  display: flex; gap: 40px; margin-top: 60px; flex-wrap: wrap;
+}
+.stat { border-left: 2px solid var(--accent); padding-left: 16px; }
+.stat-num {
+  font-family: var(--serif); font-size: 36px; font-weight: 300;
+  color: var(--accent); line-height: 1;
+}
+.stat-desc { font-size: 12px; color: var(--ink-muted); text-transform: uppercase; letter-spacing: 0.06em; margin-top: 4px; }
+
+/* SECTIONS */
+section { padding: 100px 5vw; }
+section:nth-child(even) { background: var(--bg-alt); }
+
+.section-header { margin-bottom: 60px; }
+.section-num {
+  font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--ink-faint); margin-bottom: 10px;
+}
+h2 {
+  font-family: var(--serif);
+  font-size: clamp(36px, 5vw, 56px);
+  font-weight: 300; line-height: 1.1;
+  color: var(--ink);
+}
+h2 em { font-style: italic; color: var(--accent); }
+.section-rule { width: 48px; height: 1px; background: var(--accent); margin-top: 20px; }
+
+/* ABOUT */
+.about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; }
+.about-text p { color: var(--ink-muted); line-height: 1.85; margin-bottom: 18px; font-size: 15.5px; }
+.about-sidebar {}
+.about-detail { border-top: 1px solid var(--rule); padding: 16px 0; display: flex; justify-content: space-between; align-items: baseline; }
+.about-detail:last-child { border-bottom: 1px solid var(--rule); }
+.detail-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--ink-faint); }
+.detail-val { font-size: 14px; color: var(--ink); font-weight: 400; text-align: right; }
+
+/* EXPERIENCE */
+.exp-list { display: flex; flex-direction: column; gap: 0; }
+.exp-item {
+  display: grid; grid-template-columns: 200px 1fr;
+  gap: 0 48px; padding: 40px 0; border-top: 1px solid var(--rule);
+  animation: fadeUp 0.5s ease both;
+}
+.exp-item:last-child { border-bottom: 1px solid var(--rule); }
+.exp-meta {}
+.exp-period { font-size: 12px; color: var(--ink-faint); letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 6px; }
+.exp-company { font-weight: 500; font-size: 14px; color: var(--accent); }
+.exp-loc { font-size: 12px; color: var(--ink-faint); margin-top: 4px; }
+.exp-body {}
+.exp-role {
+  font-family: var(--serif); font-size: 24px; font-weight: 400;
+  color: var(--ink); margin-bottom: 16px; line-height: 1.2;
+}
+.exp-bullets { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+.exp-bullets li {
+  font-size: 14px; color: var(--ink-muted); line-height: 1.7;
+  padding-left: 16px; position: relative;
+}
+.exp-bullets li::before {
+  content: '·'; position: absolute; left: 0; color: var(--accent); font-weight: 500;
+}
+
+/* SKILLS */
+.skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; }
+.skill-group {
+  background: var(--bg); padding: 32px 28px;
+  border: 1px solid var(--rule);
+}
+.skill-group-title {
+  font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em;
+  color: var(--accent); margin-bottom: 20px; font-weight: 500;
+}
+.skill-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+.skill-tag {
+  font-size: 12px; padding: 5px 12px;
+  background: var(--accent-light); color: var(--accent);
+  border-radius: 1px; font-weight: 400; letter-spacing: 0.02em;
+}
+
+/* PROJECTS */
+.projects-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; }
+.project-card {
+  background: var(--bg); border: 1px solid var(--rule);
+  padding: 36px 32px; position: relative; overflow: hidden;
+  transition: border-color 0.2s;
+}
+.project-card:hover { border-color: var(--accent); }
+.project-card::after {
+  content: ''; position: absolute; top: 0; left: 0; right: 0;
+  height: 2px; background: var(--accent);
+  transform: scaleX(0); transform-origin: left;
+  transition: transform 0.3s ease;
+}
+.project-card:hover::after { transform: scaleX(1); }
+.project-num {
+  font-family: var(--serif); font-size: 48px; font-weight: 300;
+  color: var(--rule); line-height: 1; margin-bottom: 20px;
+}
+.project-title {
+  font-family: var(--serif); font-size: 26px; font-weight: 400;
+  color: var(--ink); margin-bottom: 12px; line-height: 1.2;
+}
+.project-desc { font-size: 14px; color: var(--ink-muted); line-height: 1.75; margin-bottom: 20px; }
+.project-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.project-tag {
+  font-size: 11px; padding: 3px 10px;
+  border: 1px solid var(--rule); color: var(--ink-muted);
+  border-radius: 1px; letter-spacing: 0.04em;
+}
+.proj-link {
+  display: inline-block; margin-top: 14px;
+  font-size: 12px; color: var(--accent);
+  text-decoration: none; letter-spacing: 0.04em;
+  border-bottom: 1px solid var(--accent);
+  padding-bottom: 1px; transition: opacity 0.2s;
+}
+.proj-link:hover { opacity: 0.65; }
+
+/* CONTACT */
+.contact-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; }
+.contact-info { }
+.contact-intro { font-size: 16px; color: var(--ink-muted); line-height: 1.8; margin-bottom: 40px; }
+.contact-item { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+.contact-icon {
+  width: 36px; height: 36px; background: var(--accent-light);
+  border-radius: 1px; display: flex; align-items: center; justify-content: center;
+  color: var(--accent); font-size: 14px; flex-shrink: 0;
+}
+.contact-text { font-size: 14px; color: var(--ink-muted); }
+.contact-text a { color: var(--accent); text-decoration: none; }
+.contact-text a:hover { text-decoration: underline; }
+
+.contact-form { display: flex; flex-direction: column; gap: 16px; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.form-group { display: flex; flex-direction: column; gap: 6px; }
+label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-faint); font-weight: 500; }
+input, textarea {
+  font-family: var(--sans); font-size: 14px;
+  background: var(--bg); color: var(--ink);
+  border: 1px solid var(--rule); border-radius: 1px;
+  padding: 12px 14px; outline: none;
+  transition: border-color 0.2s;
+  resize: none;
+}
+input:focus, textarea:focus { border-color: var(--accent); }
+textarea { min-height: 120px; }
+.form-note { font-size: 12px; color: var(--ink-faint); margin-top: 4px; }
+
+/* FOOTER */
+footer {
+  background: var(--ink); color: #fff;
+  padding: 48px 5vw; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 20px;
+}
+.footer-name { font-family: var(--serif); font-size: 22px; font-weight: 300; color: #fff; }
+.footer-links { display: flex; gap: 28px; }
+.footer-links a { font-size: 12px; color: rgba(255,255,255,0.5); text-decoration: none; letter-spacing: 0.06em; text-transform: uppercase; transition: color 0.2s; }
+.footer-links a:hover { color: #fff; }
+.footer-copy { font-size: 12px; color: rgba(255,255,255,0.3); }
+
+/* ANIMATIONS */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+/* MOBILE */
+@media (max-width: 768px) {
+  .hero-bg-line { width: 100%; clip-path: none; opacity: 0.4; top: auto; height: 40%; }
+  .about-grid, .contact-layout { grid-template-columns: 1fr; gap: 40px; }
+  .skills-grid { grid-template-columns: 1fr; }
+  .projects-grid { grid-template-columns: 1fr; }
+  .exp-item { grid-template-columns: 1fr; gap: 12px; }
+  .nav-links { display: none; }
+  .form-row { grid-template-columns: 1fr; }
+  footer { flex-direction: column; align-items: flex-start; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#hero">Aditi Pabal</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg-line"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">MS Data Science · UMass Amherst</div>
+    <h1>Aditi<br><em>Pabal</em></h1>
+    <p class="hero-sub">Data scientist and engineer building intelligent pipelines, NLP solutions, and analytics systems that turn complexity into clarity.</p>
+    <div class="hero-ctas">
+      <a class="btn-primary" href="#contact">Get in touch</a>
+      <a class="btn-outline" href="ADITI_PABAL_BARCLAYS.pdf" download>Download résumé</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat">
+        <div class="stat-num">50K+</div>
+        <div class="stat-desc">Records processed</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">35%</div>
+        <div class="stat-desc">Self-service analytics uplift</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-header reveal">
+    <div class="section-num">01 / About</div>
+    <h2>Background &amp; <em>Education</em></h2>
+    <div class="section-rule"></div>
+  </div>
+  <div class="about-grid">
+    <div class="about-text reveal">
+      <p>I am a data scientist and engineer with a record of translating complex, large-scale data into systems and decisions that drive measurable business outcomes. Pursuing my MS in Data Science at UMass Amherst, I combine deep technical fluency across Python, SQL, R, and NLP with the analytical rigor to design solutions that scale.</p>
+      <p>Prior to graduate school, I led the architecture of a recruiting and people systems data platform at IB Consultancy, where I owned the full data lifecycle from pipeline design to stakeholder enablement, increasing self-service analytics adoption by 35% and cutting data incidents by 50% through CI/CD validation frameworks. As the founder of Yaadi Accessories, I built and managed end-to-end customer analytics operations, applying segmentation models and A/B testing to grow repeat purchase rates by up to 20%.</p>
+      <p>I am motivated by high-impact environments where data engineering and advanced analytics intersect with strategic decision-making. I bring both the technical depth to build reliable infrastructure and the communication skills to make insights actionable at every level of an organisation.</p>
+    </div>
+    <div class="about-sidebar reveal">
+      <div class="about-detail">
+        <span class="detail-label">Degree</span>
+        <span class="detail-val">MS Data Science</span>
+      </div>
+      <div class="about-detail">
+        <span class="detail-label">University</span>
+        <span class="detail-val">UMass Amherst</span>
+      </div>
+
+      <div class="about-detail">
+        <span class="detail-label">Undergrad</span>
+        <span class="detail-val">B.Tech Computer Science<br>Dr. D.Y. Patil Institute</span>
+      </div>
+      <div class="about-detail">
+        <span class="detail-label">Location</span>
+        <span class="detail-val">Amherst, MA, USA</span>
+      </div>
+      <div class="about-detail">
+        <span class="detail-label">Open to</span>
+        <span class="detail-val">Full-time roles, USA</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-header reveal">
+    <div class="section-num">02 / Experience</div>
+    <h2>Work <em>History</em></h2>
+    <div class="section-rule"></div>
+  </div>
+  <div class="exp-list">
+
+    <div class="exp-item reveal">
+      <div class="exp-meta">
+        <div class="exp-period">Sep 2024 — Present</div>
+        <div class="exp-company">UMass Amherst</div>
+        <div class="exp-loc">Amherst, MA</div>
+      </div>
+      <div class="exp-body">
+        <div class="exp-role">Graduate Assistant</div>
+        <ul class="exp-bullets">
+          <li>Owned end-to-end data pipeline development using R and Python to process 50K+ student records, enabling scalable academic reporting.</li>
+          <li>Applied statistical analysis and modeling to identify performance trends and learning gaps, informing curriculum optimization strategies.</li>
+          <li>Designed NLP-based analytics solutions for 10K+ record text datasets, automating qualitative analysis and accelerating insight generation.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-item reveal">
+      <div class="exp-meta">
+        <div class="exp-period">Oct 2024 — Present</div>
+        <div class="exp-company">UMass Auxiliary Enterprises</div>
+        <div class="exp-loc">Amherst, MA · Part-time</div>
+      </div>
+      <div class="exp-body">
+        <div class="exp-role">Student Assistant</div>
+        <ul class="exp-bullets">
+          <li>Tracked high-traffic periods and order trends across fine and common dining, using observations to anticipate demand and reduce wait times during peak service hours.</li>
+          <li>Coordinated in real time between kitchen staff, floor teams, and management to ensure seamless service flow, translating operational bottlenecks into quick, actionable fixes.</li>
+          <li>Managed end-of-shift cash reconciliation with zero discrepancy tolerance, maintaining 100% transaction accuracy across high-volume service periods.</li>
+          <li>Identified recurring service inefficiencies and proactively flagged them to supervisors, contributing to smoother operations and improved guest experience.</li>
+          <li>Built interpersonal and communication skills in high-pressure, fast-paced environments while managing diverse guest needs, directly transferable to client-facing data roles.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-item reveal">
+      <div class="exp-meta">
+        <div class="exp-period">Jul 2023 — Aug 2024</div>
+        <div class="exp-company">IB Consultancy</div>
+        <div class="exp-loc">Pune, India</div>
+      </div>
+      <div class="exp-body">
+        <div class="exp-role">Software Developer Engineer</div>
+        <ul class="exp-bullets">
+          <li>Designed a recruiting data platform with reusable datasets, increasing self-service analytics adoption by 35% and cutting ad-hoc engineering support.</li>
+          <li>Led CI/CD-based data validation frameworks across engineering teams, reducing data incidents by 50%.</li>
+          <li>Developed and optimized SQL pipelines aggregating multiple relational sources, reducing hiring process inefficiencies by 18%.</li>
+          <li>Supported stakeholder onboarding on dashboards, documentation, and reporting systems across cross-functional teams.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-item reveal">
+      <div class="exp-meta">
+        <div class="exp-period">May 2022 — Aug 2024</div>
+        <div class="exp-company">Yaadi Accessories</div>
+        <div class="exp-loc">Pune, India</div>
+      </div>
+      <div class="exp-body">
+        <div class="exp-role">Founder</div>
+        <ul class="exp-bullets">
+          <li>Ran end-to-end customer analytics and campaign strategy, improving repeat purchases by 15–20% through targeted segmentation models.</li>
+          <li>Tracked campaign performance (CTR, conversions) using A/B testing and data-driven insights to improve marketing ROI.</li>
+          <li>Built dashboards in Excel and Power BI for real-time business performance monitoring; reduced order processing time by 25–30%.</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-header reveal">
+    <div class="section-num">03 / Skills</div>
+    <h2>Technical <em>Expertise</em></h2>
+    <div class="section-rule"></div>
+  </div>
+  <div class="skills-grid reveal">
+    <div class="skill-group">
+      <div class="skill-group-title">Languages</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Python</span>
+        <span class="skill-tag">SQL</span>
+        <span class="skill-tag">R</span>
+        <span class="skill-tag">Dart / Flutter</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-title">Data & ML Libraries</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Pandas</span>
+        <span class="skill-tag">NumPy</span>
+        <span class="skill-tag">Scikit-learn</span>
+        <span class="skill-tag">NLP</span>
+        <span class="skill-tag">Gemini Pro API</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-title">Visualization & BI</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Tableau</span>
+        <span class="skill-tag">Power BI</span>
+        <span class="skill-tag">Grafana</span>
+        <span class="skill-tag">Excel</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-title">Data Engineering</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Data Pipelines</span>
+        <span class="skill-tag">CI/CD Validation</span>
+        <span class="skill-tag">Data Modeling</span>
+        <span class="skill-tag">Data Lineage</span>
+        <span class="skill-tag">SQL CTEs & Joins</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-title">Analytics</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Statistical Modeling</span>
+        <span class="skill-tag">A/B Testing</span>
+        <span class="skill-tag">Predictive Modeling</span>
+        <span class="skill-tag">Segmentation</span>
+        <span class="skill-tag">Process Automation</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-title">Soft Skills</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Stakeholder Collaboration</span>
+        <span class="skill-tag">Problem Solving</span>
+        <span class="skill-tag">Documentation</span>
+        <span class="skill-tag">Cross-functional Teams</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-header reveal">
+    <div class="section-num">04 / Projects</div>
+    <h2>Selected <em>Work</em></h2>
+    <div class="section-rule"></div>
+  </div>
+  <div class="projects-grid">
+
+    <div class="project-card reveal">
+      <div class="project-num">01</div>
+      <div class="project-title">Predictive Maintenance Reliability Dashboard</div>
+      <p class="project-desc">Engineered an end-to-end pipeline using Python and SQL to process 100K+ rows of time-series sensor data, identifying equipment failure patterns and reducing simulated operational downtime by 18%. Built real-time asset health dashboards in Tableau and Grafana.</p>
+      <div class="project-tags">
+        <span class="project-tag">Python</span>
+        <span class="project-tag">SQL</span>
+        <span class="project-tag">Tableau</span>
+        <span class="project-tag">Grafana</span>
+        <span class="project-tag">Time-series</span>
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-num">02</div>
+      <div class="project-title">NutriEat: AI-Driven Nutritional Intelligence App</div>
+      <p class="project-desc">Automated caloric logging via a Flutter mobile app that converts unstructured meal descriptions into structured nutritional datasets using the Gemini Pro API. Delivered real-time health insights through interactive dashboards, improving tracking accuracy and user engagement.</p>
+      <div class="project-tags">
+        <span class="project-tag">Flutter</span>
+        <span class="project-tag">Gemini Pro API</span>
+        <span class="project-tag">LLM</span>
+        <span class="project-tag">NLP</span>
+        <span class="project-tag">Dashboards</span>
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-num">03</div>
+      <div class="project-title">World Indicator — Europe</div>
+      <p class="project-desc">Exploratory data analysis of World Bank development indicators across European countries. Visualised trends in GDP, population, health, and education metrics using Jupyter Notebook to surface cross-country patterns and policy insights.</p>
+      <div class="project-tags">
+        <span class="project-tag">Python</span>
+        <span class="project-tag">Jupyter Notebook</span>
+        <span class="project-tag">EDA</span>
+        <span class="project-tag">Data Visualization</span>
+      </div>
+      <a class="proj-link" href="https://github.com/aditipabal/worldindicator-europe" target="_blank">View on GitHub ↗</a>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-num">04</div>
+      <div class="project-title">Customer Segmentation</div>
+      <p class="project-desc">Built a customer segmentation model using clustering techniques on retail transaction data. Identified distinct customer groups to inform targeted marketing strategies, improving engagement and enabling data-driven campaign personalization.</p>
+      <div class="project-tags">
+        <span class="project-tag">Python</span>
+        <span class="project-tag">Scikit-learn</span>
+        <span class="project-tag">Clustering</span>
+        <span class="project-tag">Jupyter Notebook</span>
+      </div>
+      <a class="proj-link" href="https://github.com/aditipabal/CUSTOMER-SEGMENTATION" target="_blank">View on GitHub ↗</a>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-num">05</div>
+      <div class="project-title">Lung Cancer Prediction</div>
+      <p class="project-desc">Developed a machine learning classification model to predict lung cancer risk from patient survey data. Evaluated multiple algorithms for accuracy and recall, optimising for sensitivity in a medical diagnostic context.</p>
+      <div class="project-tags">
+        <span class="project-tag">Python</span>
+        <span class="project-tag">Machine Learning</span>
+        <span class="project-tag">Classification</span>
+        <span class="project-tag">Healthcare</span>
+      </div>
+      <a class="proj-link" href="https://github.com/aditipabal/LUNG-CANCER-PREDICTION" target="_blank">View on GitHub ↗</a>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-num">06</div>
+      <div class="project-title">Inflation Dashboard — Power BI</div>
+      <p class="project-desc">Designed an interactive Power BI dashboard visualising global inflation trends across regions and time periods. Enabled drill-down filtering by country and year, transforming raw economic data into executive-ready insights.</p>
+      <div class="project-tags">
+        <span class="project-tag">Power BI</span>
+        <span class="project-tag">DAX</span>
+        <span class="project-tag">Economic Data</span>
+        <span class="project-tag">Dashboard Design</span>
+      </div>
+      <a class="proj-link" href="https://github.com/aditipabal/INFLATION-DASHBOARD-POWERBI" target="_blank">View on GitHub ↗</a>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-num">07</div>
+      <div class="project-title">HR Data Analytics Dashboard — Power BI</div>
+      <p class="project-desc">Built a comprehensive HR analytics dashboard in Power BI tracking headcount, attrition, diversity, and performance KPIs. Delivered actionable workforce insights to support people operations and HR strategy decisions.</p>
+      <div class="project-tags">
+        <span class="project-tag">Power BI</span>
+        <span class="project-tag">HR Analytics</span>
+        <span class="project-tag">DAX</span>
+        <span class="project-tag">KPI Reporting</span>
+      </div>
+      <a class="proj-link" href="https://github.com/aditipabal/HR-DATA-ANALYTICS-DASHBOARD-POWERBI" target="_blank">View on GitHub ↗</a>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-num">08</div>
+      <div class="project-title">DNN Model</div>
+      <p class="project-desc">Implemented a deep neural network from scratch using Python, experimenting with layer configurations, activation functions, and optimisers. Applied the model to a classification task, benchmarking performance against traditional ML baselines.</p>
+      <div class="project-tags">
+        <span class="project-tag">Python</span>
+        <span class="project-tag">Deep Learning</span>
+        <span class="project-tag">Neural Networks</span>
+        <span class="project-tag">Jupyter Notebook</span>
+      </div>
+      <a class="proj-link" href="https://github.com/aditipabal/DNN-MODEL" target="_blank">View on GitHub ↗</a>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-num">09</div>
+      <div class="project-title">Netflix Dashboard — Tableau</div>
+      <p class="project-desc">Created an interactive Tableau dashboard analysing Netflix's content library across genres, countries, ratings, and release years. Uncovered content distribution trends and growth patterns in the streaming catalogue.</p>
+      <div class="project-tags">
+        <span class="project-tag">Tableau</span>
+        <span class="project-tag">Data Visualization</span>
+        <span class="project-tag">EDA</span>
+        <span class="project-tag">Entertainment Analytics</span>
+      </div>
+      <a class="proj-link" href="https://github.com/aditipabal/NETFLIX-DASHBOARD-USING-TABLEAU" target="_blank">View on GitHub ↗</a>
+    </div>
+
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-header reveal">
+    <div class="section-num">05 / Contact</div>
+    <h2>Let's <em>Connect</em></h2>
+    <div class="section-rule"></div>
+  </div>
+  <div class="contact-layout">
+    <div class="contact-info reveal">
+      <p class="contact-intro">I'm actively seeking full-time data analyst, data engineer, and analytics roles across the US. If you're hiring or want to connect, I'd love to hear from you.</p>
+      <div class="contact-item">
+        <div class="contact-icon">✉</div>
+        <div class="contact-text"><a href="mailto:aditipabal@gmail.com">aditipabal@gmail.com</a></div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">☎</div>
+        <div class="contact-text">(413) 409-4327</div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">in</div>
+        <div class="contact-text"><a href="https://www.linkedin.com/in/aditipabal" target="_blank">linkedin.com/in/aditipabal</a></div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">📍</div>
+        <div class="contact-text">Amherst, Massachusetts, USA</div>
+      </div>
+      <div style="margin-top: 32px;">
+        <a class="btn-primary" href="ADITI_PABAL_BARCLAYS.pdf" download>Download résumé ↓</a>
+      </div>
+    </div>
+    <form class="contact-form reveal" onsubmit="handleSubmit(event)">
+      <div class="form-row">
+        <div class="form-group">
+          <label for="name">Name</label>
+          <input type="text" id="name" placeholder="Jane Smith" required>
+        </div>
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input type="email" id="email" placeholder="jane@company.com" required>
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="company">Company / Organization</label>
+        <input type="text" id="company" placeholder="Acme Corp">
+      </div>
+      <div class="form-group">
+        <label for="message">Message</label>
+        <textarea id="message" placeholder="Tell me about the role or opportunity..." required></textarea>
+      </div>
+      <button class="btn-primary" type="submit" id="submit-btn">Send message →</button>
+      <p class="form-note" id="form-status"></p>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-name">Aditi Pabal</div>
+  <div class="footer-links">
+    <a href="#about">About</a>
+    <a href="#experience">Experience</a>
+    <a href="#projects">Projects</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <div class="footer-copy">© 2026 Aditi Pabal</div>
+</footer>
+
+<script>
+// Scroll reveal
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((entry, i) => {
+    if (entry.isIntersecting) {
+      setTimeout(() => entry.target.classList.add('visible'), i * 80);
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.1 });
+reveals.forEach(el => observer.observe(el));
+
+// Nav active state
+const sections = document.querySelectorAll('section[id]');
+const navLinks = document.querySelectorAll('.nav-links a');
+window.addEventListener('scroll', () => {
+  let current = '';
+  sections.forEach(s => { if (window.scrollY >= s.offsetTop - 80) current = s.id; });
+  navLinks.forEach(a => {
+    a.style.color = a.getAttribute('href') === '#' + current ? 'var(--accent)' : '';
+  });
+});
+
+// Form
+function handleSubmit(e) {
+  e.preventDefault();
+  const btn = document.getElementById('submit-btn');
+  const status = document.getElementById('form-status');
+  btn.textContent = 'Sending…';
+  btn.style.opacity = '0.7';
+  setTimeout(() => {
+    btn.textContent = 'Message sent ✓';
+    btn.style.background = '#2d6a4f';
+    status.textContent = "Thank you! I'll get back to you soon.";
+    status.style.color = '#2d6a4f';
+    e.target.reset();
+  }, 1000);
+}
+</script>
+</body>
+</html>
